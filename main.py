@@ -906,8 +906,11 @@ async def main():
 
         loop.set_exception_handler(previous_exception_handler)
 
-        if not bot.session.closed:
+        # AiohttpSession da `.closed` atributi yo'q; close() ni bevosita chaqiramiz.
+        try:
             await bot.session.close()
+        except Exception:
+            logging.exception("Bot HTTP session yopilishida xatolik")
 
 
 if __name__ == "__main__":
